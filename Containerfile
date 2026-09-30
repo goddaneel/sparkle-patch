@@ -10,6 +10,9 @@ USER root
 
 ### RUN
 ## dnf
+# config
+RUN dnf config-manager setopt fedora.mirrorlist='https://mirrors.cernet.edu.cn/api/rpm/mirrorlist/fedora/releases/$releasever/Everything/$basearch/os/'
+
 # update
 RUN dnf upgrade --refresh -y
 
@@ -28,6 +31,7 @@ RUN dnf clean all -y
 ## flatpak
 # remote
 RUN flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+RUN flatpak remote-modify flathub --url=https://mirrors.cernet.edu.cn/flathub
 
 # update
 RUN flatpak update -y

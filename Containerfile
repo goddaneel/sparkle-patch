@@ -11,7 +11,11 @@ USER root
 ### RUN
 ## dnf
 # config
+RUN dnf install -y dnf5-command
 RUN dnf config-manager setopt fedora.mirrorlist='https://mirrors.cernet.edu.cn/api/rpm/mirrorlist/fedora/releases/$releasever/Everything/$basearch/os/'
+RUN dnf config-manager setopt fedora.metalink=
+RUN dnf config-manager setopt updates.mirrorlist='https://mirrors.cernet.edu.cn/api/rpm/mirrorlist/fedora/updates/$releasever/Everything/$basearch/'
+RUN dnf config-manager setopt updates.metalink=
 
 # update
 RUN dnf upgrade --refresh -y

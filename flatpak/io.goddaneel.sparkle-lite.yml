@@ -48,8 +48,8 @@ modules:
 
     sources:
       - type: archive
-        url: https://github.com/xishang0128/sparkle/releases/download/1.26.9/sparkle-linux-1.26.9-x86_64.rpm
-        sha256: 78d2b59c96a19860813cb013c06da621aa14358f0af40a43afe7dcd2ac77cc85
+        url: https://github.com/xishang0128/sparkle/releases/download/1.26.10/sparkle-linux-1.26.10-x86_64.rpm
+        sha256: 75ca0c2d9c591553d1d9b159a545f3d295417d84989bcfbf811718ad0411000f
 
 
 

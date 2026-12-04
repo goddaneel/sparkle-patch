@@ -4,9 +4,9 @@ version: 5.4.2
 
 
 services:
-  metacubexd:
-    image: localhost/goddaneel_flatpak-builder:latest
-    container_name: build_sparkle-lite
+  sparkle-lite:
+    image: localhost/slflatpak-builder:latest
+    container_name: slflatpak-builder_sparkle-patch
 
 
     restart: always
@@ -33,9 +33,9 @@ services:
         read_only: true
 
       - type: bind
-        source: ./export
-        target: /_project/export
+        source: ./_export
+        target: /_project/_export
         selinux: Z
 
       - type: tmpfs
-        target: /_project/temp
+        target: /_project/_temp

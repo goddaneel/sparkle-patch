@@ -8,6 +8,7 @@ set shell := ["bash", "-uc"]
 ### variable
 ## info
 _gs_init_id := "io.goddaneel.sparkle-lite"
+_gs_init_name := "sparkle-lite"
 
 _gs_init_version_full := ```
 '/usr/bin/xmlstarlet' sel -t -v "/component/releases/release/@version" "flatpak/extra/metainfo/io.goddaneel.sparkle-lite.metainfo.xml"
@@ -18,8 +19,8 @@ _gs_file_build_flatpak := "sparkle-linux-" + _gs_init_version_full + "-amd64.fla
 
 ## path
 _gs_path_pwd := invocation_directory()
-_gs_path_temp := _gs_path_pwd / "temp"
-_gs_path_export := _gs_path_pwd / "export"
+_gs_path_temp := _gs_path_pwd / "_temp"
+_gs_path_export := _gs_path_pwd / "_export"
 
 
 
@@ -45,16 +46,6 @@ shasum-export arg1:
         shasum -a 512 {{arg1}} >> "{{arg1}}.shasum"
 
 
-podman-build:
-        podman build --pull=always --tag "goddaneel_flatpak-builder" "."
-        podman image prune --force
-
-
-podman-rmi:
-        podman rmi "localhost/goddaneel_flatpak-builder"
-        podman image prune --force
-
-
 podman-up:
         podman compose --in-pod=false up -d
 
@@ -64,11 +55,11 @@ podman-down:
 
 
 podman-exec arg1:
-        podman compose exec "metacubexd" "{{arg1}}"
+        podman compose exec "{{_gs_init_name}}" "{{arg1}}"
 
 
 podman-just arg1:
-        podman compose exec "metacubexd" "just" "{{arg1}}"
+        podman compose exec "{{_gs_init_name}}" "just" "{{arg1}}"
 
 
 flatpak-build:
